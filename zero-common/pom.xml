@@ -1,0 +1,50 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ryeme.zero</groupId>
+    <artifactId>zero-parent</artifactId>
+    <version>${revision}</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>zero-common</artifactId>
+  <packaging>jar</packaging>
+
+  <name>zero-common</name>
+  <description>Base Common Module</description>
+   <url>https://github.com/ryeme/zero</url>
+
+  <dependencies>
+  </dependencies>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>River Liu</name>
+      <email>ljathit@gmail.com</email>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:git://github.com/ryeme/zero.git</connection>
+    <developerConnection>scm:git:ssh://github.com:ryeme/zero.git</developerConnection>
+    <url>https://github.com/ryeme/zero/tree/main</url>
+  </scm>
+
+  <distributionManagement>
+    <snapshotRepository>
+      <id>central</id>
+      <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
+    </snapshotRepository>
+    <repository>
+      <id>central</id>
+      <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
+    </repository>
+  </distributionManagement>
+
+</project>
