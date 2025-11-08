@@ -1,4 +1,4 @@
-package com.ryeme.zero.exception;
+package cn.ryeme.zero.exception;
 
 /**
  * 异常编码枚举值.

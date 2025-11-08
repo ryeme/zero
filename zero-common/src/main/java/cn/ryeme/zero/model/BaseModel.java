@@ -1,4 +1,4 @@
-package com.ryeme.zero.model;
+package cn.ryeme.zero.model;
 
 import lombok.Data;
 
@@ -13,9 +13,6 @@ import java.util.Date;
  */
 @Data
 public class BaseModel implements Serializable {
-    public static final String ID_COLUMN = "id";
-    public static final String GMT_CREATE_COLUMN = "gmt_create";
-    public static final String GMT_MODIFIED_COLUMN = "gmt_modified";
 
     @Serial
     private static final long serialVersionUID = 5369904352048808997L;

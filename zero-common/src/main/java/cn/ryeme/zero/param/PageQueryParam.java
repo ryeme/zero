@@ -1,4 +1,4 @@
-package com.ryeme.zero.param;
+package cn.ryeme.zero.param;
 
 import lombok.Data;
 

@@ -1,4 +1,4 @@
-package com.ryeme.zero.model;
+package cn.ryeme.zero.model;
 
 import lombok.Data;
 
