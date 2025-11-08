@@ -13,38 +13,8 @@
 
   <name>zero-common</name>
   <description>Base Common Module</description>
-   <url>https://github.com/ryeme/zero</url>
 
   <dependencies>
   </dependencies>
-
-  <licenses>
-    <license>
-      <name>MIT License</name>
-      <url>https://opensource.org/licenses/MIT</url>
-    </license>
-  </licenses>
-  <developers>
-    <developer>
-      <name>River Liu</name>
-      <email>ljathit@gmail.com</email>
-    </developer>
-  </developers>
-  <scm>
-    <connection>scm:git:git://github.com/ryeme/zero.git</connection>
-    <developerConnection>scm:git:ssh://github.com:ryeme/zero.git</developerConnection>
-    <url>https://github.com/ryeme/zero/tree/main</url>
-  </scm>
-
-  <distributionManagement>
-    <snapshotRepository>
-      <id>central</id>
-      <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
-    </snapshotRepository>
-    <repository>
-      <id>central</id>
-      <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
-    </repository>
-  </distributionManagement>
 
 </project>
