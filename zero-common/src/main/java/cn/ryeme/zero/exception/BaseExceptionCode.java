@@ -14,10 +14,10 @@ public interface BaseExceptionCode {
     String name();
 
     /**
-     * 异常的编码, 对应美杜莎的编码.
+     * 异常的编码.
      * @return 错误信息编码.
      */
-    String getCode();
+    int getCode();
 
     /**
      * 异常的默认描述信息.
