@@ -55,7 +55,7 @@ public class AppException extends RuntimeException {
      */
     @Override
     public String getMessage() {
-        String raw = errCode.getMsg();
+        String raw = errCode.getDefaultMsg();
         return (args == null || args.length == 0) ? raw : new MessageFormat(raw).format(args);
     }
 
@@ -66,7 +66,7 @@ public class AppException extends RuntimeException {
     public String toString() {
         return "AppException{" +
                 "errCode=" + errCode.getCode() +
-                ", errMsg=" + errCode.getMsg() +
+                ", errMsg=" + errCode.getDefaultMsg() +
                 ", args=" + Arrays.toString(args) +
                 '}';
     }

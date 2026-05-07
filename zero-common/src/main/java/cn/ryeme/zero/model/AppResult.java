@@ -1,7 +1,5 @@
 package cn.ryeme.zero.model;
 
-import cn.ryeme.zero.exception.AppException;
-import cn.ryeme.zero.exception.BaseExceptionCode;
 import lombok.Data;
 
 import java.io.Serial;
@@ -75,6 +73,7 @@ public class AppResult<T> implements Serializable {
 
     /**
      * 创建一个成功的返回对象.
+     *
      * @return ApiResponse 结果包装.
      */
     public static AppResult<Void> success() {
@@ -83,9 +82,10 @@ public class AppResult<T> implements Serializable {
 
     /**
      * 创建一个成功的返回对象.
+     *
      * @param data 返回数据.
+     * @param <T>  返回数据类型.
      * @return ApiResponse 结果包装.
-     * @param <T> 返回数据类型.
      */
     public static <T> AppResult<T> success(T data) {
         return new AppResult<>(data);
@@ -93,14 +93,14 @@ public class AppResult<T> implements Serializable {
 
     /**
      * 创建一个失败的返回对象.
-     * @param errCode 错误码.
-     * @param args 错误消息.
+     *
+     * @param code 错误码.
+     * @param msg  错误消息.
+     * @param <T>  返回数据类型.
      * @return ApiResponse 结果包装.
-     * @param <T> 返回数据类型.
      */
-    public static <T> AppResult<T> fail(BaseExceptionCode errCode, Object... args) {
-        AppException e = new AppException(errCode, args);
-        return new AppResult<>(e.getCode(), e.getMessage(), null);
+    public static <T> AppResult<T> fail(int code, String msg) {
+        return new AppResult<>(code, msg, null);
     }
 
 }
