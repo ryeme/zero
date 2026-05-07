@@ -25,15 +25,11 @@ public class AppException extends RuntimeException {
     /**
      * 异常的描述信息.
      */
-    private Object[] args;
-
-    public AppException(BaseExceptionCode errCode) {
-        super();
-        this.errCode = errCode;
-    }
+    private final Object[] args;
 
     public AppException(BaseExceptionCode errCode, Object... args) {
-        this(errCode);
+        super();
+        this.errCode = errCode;
         this.args = args;
     }
 
@@ -43,19 +39,28 @@ public class AppException extends RuntimeException {
         this.args = args;
     }
 
-    public AppException(String marker, Object... args) {
-        this(CommonExceptionCode.E400007_ILLEGAL_ARGS);
-        this.args = new String[] { new MessageFormat(marker).format(args) };
-    }
-
-    public AppException(Throwable throwable, String marker, Object... args) {
-        super(throwable);
-        this.errCode = CommonExceptionCode.E400007_ILLEGAL_ARGS;
-        this.args = new String[] { new MessageFormat(marker).format(args) };
+    /**
+     * 获取错误编码.
+     *
+     * @return 错误编码.
+     */
+    public int getCode() {
+        return errCode.getCode();
     }
 
     /**
-     * @see Object#toString()
+     * 获取错误信息.
+     *
+     * @return 错误信息.
+     */
+    @Override
+    public String getMessage() {
+        String raw = errCode.getMsg();
+        return (args == null || args.length == 0) ? raw : new MessageFormat(raw).format(args);
+    }
+
+    /**
+     * @see RuntimeException#toString()
      */
     @Override
     public String toString() {

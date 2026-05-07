@@ -1,5 +1,7 @@
 package cn.ryeme.zero.param;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.Data;
 
 import java.io.Serial;
@@ -20,11 +22,14 @@ public class PageQueryParam implements Serializable {
     /**
      * 分页页码.
      */
+    @Min(1)
     private int pageNum = 1;
 
     /**
      * 分页大小.
      */
+    @Min(1)
+    @Max(200)
     private int pageSize = 10;
 
 }

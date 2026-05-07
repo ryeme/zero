@@ -4,7 +4,7 @@
 
   <groupId>cn.ryeme.zero</groupId>
   <artifactId>zero-parent</artifactId>
-  <version>0.1.1</version>
+  <version>1.0.0</version>
   <packaging>pom</packaging>
 
   <name>zero</name>
@@ -17,25 +17,43 @@
 
   <properties>
     <!-- project config -->
-    <java.version>17</java.version>
-    <compile.version>17</compile.version>
+    <java.version>21</java.version>
+    <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <Automatic-Module-Name>cn.ryeme.zero</Automatic-Module-Name>
 
     <!-- dependency version -->
-    <lombok.version>1.18.38</lombok.version>
+    <jakarta.validation.version>3.1.1</jakarta.validation.version>
+    <lombok.version>1.18.44</lombok.version>
+
+    <!-- maven plugin version -->
+    <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
   </properties>
 
   <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>jakarta.validation</groupId>
+        <artifactId>jakarta.validation-api</artifactId>
+        <version>${jakarta.validation.version}</version>
+      </dependency>
+    </dependencies>
   </dependencyManagement>
 
   <dependencies>
+    <!-- validation -->
+    <dependency>
+      <groupId>jakarta.validation</groupId>
+      <artifactId>jakarta.validation-api</artifactId>
+    </dependency>
+
     <!-- tools -->
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
       <version>${lombok.version}</version>
-      <scope>compile</scope>
+      <scope>provided</scope>
+      <optional>true</optional>
     </dependency>
   </dependencies>
 
@@ -64,8 +82,6 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <source>${compile.version}</source>
-          <target>${compile.version}</target>
           <compilerArgument>-Xlint:unchecked</compilerArgument>
         </configuration>
       </plugin>
@@ -73,26 +89,6 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.5.3</version>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
-        <version>3.4.2</version>
-        <configuration>
-          <archive>
-            <index>true</index>
-            <manifest>
-              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
-            </manifest>
-            <manifestEntries>
-              <Build-OS>${os.name}</Build-OS>
-              <Built-By>${user.name}</Built-By>
-              <Build-Jdk>${java.version}</Build-Jdk>
-              <Build-Timestamp>${maven.build.timestamp}</Build-Timestamp>
-              <Automatic-Module-Name>${Automatic-Module-Name}</Automatic-Module-Name>
-            </manifestEntries>
-          </archive>
-        </configuration>
       </plugin>
 
     </plugins>
@@ -103,12 +99,12 @@
       <id>release</id>
       <distributionManagement>
         <snapshotRepository>
-          <id>oss</id>
-          <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+          <id>central</id>
+          <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
         </snapshotRepository>
         <repository>
-          <id>oss</id>
-          <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+          <id>central</id>
+          <url>https://central.sonatype.com/api/v1/publisher/deployments/upload/</url>
         </repository>
       </distributionManagement>
       <build>

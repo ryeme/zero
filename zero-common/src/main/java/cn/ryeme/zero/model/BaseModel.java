@@ -1,10 +1,11 @@
 package cn.ryeme.zero.model;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 /**
  * 基础模型.
@@ -12,6 +13,7 @@ import java.util.Date;
  * @author river
  */
 @Data
+@EqualsAndHashCode(of = "id")
 public class BaseModel implements Serializable {
 
     @Serial
@@ -25,11 +27,16 @@ public class BaseModel implements Serializable {
     /**
      * 创建时间.
      */
-    private Date gmtCreate;
+    private LocalDateTime gmtCreate;
 
     /**
      * 修改时间.
      */
-    private Date gmtModified;
+    private LocalDateTime gmtModified;
+
+    /**
+     * 逻辑删除.
+     */
+    private Boolean deleted;
 
 }

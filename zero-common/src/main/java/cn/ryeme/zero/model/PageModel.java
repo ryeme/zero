@@ -4,7 +4,6 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -33,19 +32,19 @@ public class PageModel<T> implements Serializable {
     /**
      * 总记录数.
      */
-    private long totalRow;
+    private long total;
 
     /**
      * 总页数.
      */
-    private int totalPage;
+    private int pages;
 
     /**
      * 当前分页的数据.
      */
-    private List<T> data = Collections.emptyList();
+    private List<T> list = Collections.emptyList();
 
-    public PageModel(){
+    public PageModel() {
     }
 
     public PageModel(int pageNum, int pageSize) {
@@ -53,12 +52,12 @@ public class PageModel<T> implements Serializable {
         this.pageSize = pageSize;
     }
 
-    public PageModel(int pageNum, int pageSize, long totalRow, int totalPage, List<T> data) {
+    public PageModel(int pageNum, int pageSize, long total, int pages, List<T> list) {
         this.pageNum = pageNum;
         this.pageSize = pageSize;
-        this.totalRow = totalRow;
-        this.totalPage = totalPage;
-        this.data = data;
+        this.total = total;
+        this.pages = pages;
+        this.list = list;
     }
 
     /**
@@ -69,12 +68,7 @@ public class PageModel<T> implements Serializable {
      * @return 空的分页对象.
      */
     public static <T> PageModel<T> ofEmpty(int pageNum, int pageSize) {
-        PageModel<T> page = new PageModel<>(pageNum, pageSize);
-        page.setTotalRow(0L);
-        page.setTotalPage(0);
-        page.setData(new ArrayList<>(0));
-
-        return page;
+        return new PageModel<>(pageNum, pageSize);
     }
 
 }
