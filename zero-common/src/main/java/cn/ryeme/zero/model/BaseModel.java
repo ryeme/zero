@@ -5,7 +5,7 @@ import lombok.EqualsAndHashCode;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 /**
  * 基础模型.
@@ -27,12 +27,12 @@ public class BaseModel implements Serializable {
     /**
      * 创建时间.
      */
-    private LocalDateTime gmtCreate;
+    private Instant gmtCreate;
 
     /**
      * 修改时间.
      */
-    private LocalDateTime gmtModified;
+    private Instant gmtModified;
 
     /**
      * 逻辑删除.

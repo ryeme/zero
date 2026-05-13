@@ -4,7 +4,7 @@ import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 /**
  * HTTP/RPC 等接口的返回结果, 包装类.
@@ -45,10 +45,10 @@ public class AppResult<T> implements Serializable {
     /**
      * 服务器时间，对象创建的时间.
      */
-    private LocalDateTime dt;
+    private Instant dt;
 
     public AppResult() {
-        dt = LocalDateTime.now();
+        dt = Instant.now();
     }
 
     public AppResult(T data) {
